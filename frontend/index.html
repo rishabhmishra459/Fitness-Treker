@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#22c55e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FitPulse" />
+  <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+
+  <!-- SEO -->
+  <meta name="description" content="FitPulse — AI-powered fitness tracker. Log workouts, track nutrition with auto-calculated macros, set goals, and get personalised coaching." />
+  <meta name="keywords" content="fitness tracker, workout log, nutrition calculator, calorie counter, BMI calculator, AI coach" />
+  <meta property="og:title" content="FitPulse — Smart Fitness Tracker" />
+  <meta property="og:description" content="Track workouts, nutrition, and goals with AI-powered coaching." />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <title>FitPulse 💪 — Smart Fitness Tracker</title>
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background: #080b10;
+      color: #f1f5f9;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    #root { min-height: 100vh; }
+
+    /* Loading splash */
+    #splash {
+      position: fixed; inset: 0;
+      background: #080b10;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.4s ease;
+    }
+    #splash.hidden { opacity: 0; pointer-events: none; }
+    .splash-logo {
+      display: flex; flex-direction: column; align-items: center; gap: 16px;
+    }
+    .splash-icon {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, #22c55e, #06b6d4);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 40px rgba(34,197,94,0.4);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    .splash-icon svg { width: 28px; height: 28px; }
+    .splash-text { color: #f1f5f9; font-size: 22px; font-weight: 700; letter-spacing: -0.3px; }
+    .splash-sub  { color: #64748b; font-size: 13px; }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(34,197,94,0.3); transform: scale(1); }
+      50%       { box-shadow: 0 0 50px rgba(34,197,94,0.6); transform: scale(1.05); }
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(34,197,94,0.3); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(34,197,94,0.55); }
+
+    /* Safe area for notched phones */
+    @supports (padding: env(safe-area-inset-top)) {
+      body { padding-top: env(safe-area-inset-top); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading splash (hidden once React mounts) -->
+  <div id="splash">
+    <div class="splash-logo">
+      <div class="splash-icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13 2L4.5 13.5H11L9 22L19.5 10.5H13L13 2Z" fill="white"/>
+        </svg>
+      </div>
+      <span class="splash-text">FitPulse</span>
+      <span class="splash-sub">Loading your dashboard…</span>
+    </div>
+  </div>
+
+  <div id="root"></div>
+
+  <script type="module" src="/src/main.jsx"></script>
+
+  <script>
+    // Hide splash once React renders
+    document.addEventListener('DOMContentLoaded', () => {
+      const splash = document.getElementById('splash');
+      const observer = new MutationObserver(() => {
+        if (document.getElementById('root')?.children.length > 0) {
+          setTimeout(() => { splash.classList.add('hidden'); }, 300);
+          observer.disconnect();
+        }
+      });
+      observer.observe(document.getElementById('root'), { childList: true });
+      // Fallback: hide after 3s
+      setTimeout(() => splash.classList.add('hidden'), 3000);
+    });
+
+    // Register service worker (PWA)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then((reg) => console.log('[PWA] Service worker registered:', reg.scope))
+          .catch((err) => console.warn('[PWA] SW registration failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>

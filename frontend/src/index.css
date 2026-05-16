@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: 34 197 94;
+    --color-bg: 8 11 16;
+    --color-surface: 13 17 23;
+    --color-border: 255 255 255 0.08;
+  }
+}
+
+@layer components {
+  /* Glassmorphism cards */
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+  
+  .glass-strong {
+    @apply bg-white/10 backdrop-blur-xl border border-white/20;
+  }
+
+  .glass-card {
+    @apply bg-dark-700 backdrop-blur-md border border-white rounded-2xl;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-400 to-accent-cyan bg-clip-text text-transparent;
+  }
+
+  .gradient-text-warm {
+    @apply bg-gradient-to-r from-accent-orange to-accent-rose bg-clip-text text-transparent;
+  }
+
+  /* Glow effects */
+  .glow-green {
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+  }
+
+  .glow-green-lg {
+    box-shadow: 0 0 40px rgba(34, 197, 94, 0.4), 0 0 80px rgba(34, 197, 94, 0.15);
+  }
+
+  /* Animated gradient border */
+  .gradient-border {
+    position: relative;
+    background: linear-gradient(#0d1117, #0d1117) padding-box,
+                linear-gradient(135deg, #22c55e, #06b6d4) border-box;
+    border: 1px solid transparent;
+  }
+
+  /* Sidebar item active state */
+  .nav-item-active {
+    @apply bg-primary-500/20 text-primary-400 border-l-2 border-primary-400;
+  }
+
+  .nav-item {
+    @apply text-slate-400 hover:text-slate-200 hover:bg-white/5 transition-all duration-200;
+  }
+
+  /* Stat card */
+  .stat-card {
+    @apply glass-card p-5 hover:border-white/20 transition-all duration-300 cursor-default;
+  }
+
+  /* Input styling */
+  .input-dark {
+    @apply bg-dark-600/80 border border-white/10 text-slate-200 placeholder-slate-500 
+           rounded-xl px-4 py-3 w-full focus:outline-none focus:border-primary-500/60 
+           focus:ring-1 focus:ring-primary-500/30 transition-all duration-200;
+  }
+
+  /* Button variants */
+  .btn-primary {
+    @apply bg-primary-500 hover:bg-primary-400 text-white font-semibold px-5 py-2.5 
+           rounded-xl transition-all duration-200 active:scale-95 disabled:opacity-50 
+           disabled:cursor-not-allowed shadow-lg shadow-primary-500/25;
+  }
+
+  .btn-ghost {
+    @apply bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white font-medium 
+           px-5 py-2.5 rounded-xl border border-white/10 hover:border-white/20 
+           transition-all duration-200 active:scale-95;
+  }
+
+  .btn-danger {
+    @apply bg-rose-500/20 hover:bg-rose-500/30 text-rose-400 border border-rose-500/30 
+           font-medium px-4 py-2 rounded-lg transition-all duration-200 active:scale-95;
+  }
+
+  /* Badge */
+  .badge {
+    @apply text-xs font-semibold px-2.5 py-0.5 rounded-full;
+  }
+
+  /* Shimmer loading */
+  .shimmer {
+    background: linear-gradient(90deg, 
+      rgba(255,255,255,0.04) 25%, 
+      rgba(255,255,255,0.08) 50%, 
+      rgba(255,255,255,0.04) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    @apply h-2 rounded-full bg-dark-600 overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full bg-gradient-to-r from-primary-500 to-accent-cyan transition-all duration-700 ease-out;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Text shadow */
+  .text-glow {
+    text-shadow: 0 0 20px rgba(34, 197, 94, 0.5);
+  }
+}
+
+/* Page transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+/* Recharts custom styles */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: rgba(13, 17, 23, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(12px);
+}
+
+/* Toast custom styles */
+.hot-toast-custom {
+  background: rgba(13, 17, 23, 0.95) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(12px) !important;
+}
