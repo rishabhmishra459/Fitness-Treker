@@ -34,10 +34,14 @@ const socketHandler = require('./socket/socketHandler');
 const app = express();
 const server = http.createServer(app);
 
+// Normalize CLIENT_URL so missing protocol or trailing slash doesn't break CORS
+const rawClientUrl = (process.env.CLIENT_URL || 'http://localhost:5173').trim().replace(/\/+$/, '');
+const CLIENT_ORIGIN = /^https?:\/\//i.test(rawClientUrl) ? rawClientUrl : `https://${rawClientUrl}`;
+
 // Socket.io setup
 const io = new Server(server, {
   cors: {
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin: CLIENT_ORIGIN,
     methods: ['GET', 'POST'],
     credentials: true,
   },
@@ -71,7 +75,7 @@ const authLimiter = rateLimit({
 
 // ─── Core Middleware ───────────────────────────────────────────────────────────
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
+  origin: CLIENT_ORIGIN,
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
 }));
