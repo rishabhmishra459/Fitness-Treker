@@ -15,7 +15,10 @@ export const useSocket = () => {
     if (!isAuthenticated || initialized.current) return;
 
     // Connect to socket
-    socket = io('/', {
+    const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+    const socketUrl = rawApiUrl ? rawApiUrl.replace(/\/api$/, '') : '/';
+
+    socket = io(socketUrl, {
       auth: { token },
       transports: ['websocket', 'polling'],
       reconnection: true,
